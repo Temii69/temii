@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %} FlaskStore Form {% endblock %}
+{% block style %} {{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}"/>
+{% endblock %}
+{% block content %}
+<form method="post">
+  <div class="form-group">
+    <label for="product_name">product name</label>
+    <input type="text" class="form-control" id="product_name" name="product_name" placeholder="input product name" value="{{product.name if product else ''}}" required>
+  </div>
+  <div class="form-group">
+    <label for="product_desc">product description</label>
+    <input type="text" class="form-control" id="product_desc" name="product_desc" placeholder="description of the product" value="{{product.desc if product else ''}}" required>
+  </div>
+  <div class="form-group">
+    <label for="product_image">product image</label>
+    <input type="text" class="form-control" id="product_image" name="product_image" placeholder="can we see what the product looks like" value="{{product.image if product else ''}}" required>
+  </div>
+  <div class="form-group">
+    <label for="product_price">product price</label>
+    <input type="text" class="form-control" id="product_price" name="product_price" placeholder="how much is this worth?"  value="{{product.price if product else ''}}" required>
+  </div>
+  <div class="sbutton ">
+    <button type="submit" class="btn btn-primary">submit</button>
+  </div>
+</form>
+
+{% endblock %}

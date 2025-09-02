@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %} PR13XT HOME STORE {% endblock %}
+{% block style %} {{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}"/>
+{% endblock %}
+{% block content %}
+
+<div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" style="margin-top: 1rem;">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{{ url_for('static', filename='media/terr.png') }}" class="d-block w-100" alt="First slide" style="height: 60vh;">
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='media/yk.png') }}" class="d-block w-100" alt="Second slide" style="height: 60vh;">
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='media/yyy.png') }}" class="d-block w-100" alt="Third slide" style="height: 60vh;">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<div style="margin-top: 3rem;">
+  <h1 style="text-decoration: underline; padding-left: 23rem;"><b>PR13XT PRODUCT</b></h1>
+  <div class="container" style="margin: 2rem 0 3rem 0;">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="search-container">
+          <input type="text" class="form-control search-input" placeholder="Search...">
+          <i class="fas fa-search search-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+      <!-- <a href="{{url_for('create')}}" class="btn btn-secondary" style="margin: 1rem;">add product</a> -->
+</div>
+<div class="boxx">
+{% for product in products %}
+
+<div class="card text-white bg-dark mb-3" style="width: 18rem; margin-bottom: 40px;">
+  <img class="card-img-top" style="width: 17.85rem; height: 17rem;" src={{product.image}} alt="Card image cap">
+  <div class="card-body">
+    <h5 class="card-title">{{product.name}}</h5>
+      <p class="card-text">{{product.desc[:100]}}{% if product.desc|length > 100 %}...{% endif %}</p>
+    <span>₦{{product.price}}</span>
+    <a href="{{url_for('details', id=product.id)}}" class="btn btn-primary">View details</a>
+    <div>
+      
+    </div>
+  </div>
+</div>
+</a>
+    {% endfor %}
+    </div>
+{% endblock %}

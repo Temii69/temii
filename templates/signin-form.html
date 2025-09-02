@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %} PR13XT User Sign up {% endblock %}
+{% block style %} {{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}"/>
+{% endblock %}
+{% block content %}
+<form method="post">
+{{ form.hidden_tag() }}
+    <div>
+        {{ form.username.label(class = "form-label") }}
+        {{ form.username(class = "form-control") }}
+        {% if form.username.errors %}
+            <div>
+                {% for error in form.username.errors %}
+
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+    </div>
+        
+    <div>
+        {{ form.password.label(class = "form-label") }}
+        {{ form.password(class = "form-control") }}
+        {% if form.password.errors %}
+            <div>
+                {% for error in form.password.errors %}
+
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+    </div>
+        
+    <div id="loginbtn">
+        {{ form.submit(class = "btn btn-primary")}}
+    </div>
+</form>
+
+<p>Already have an account
+    <a href="{{url_for('signup')}}">signup</a>
+</p>
+
+{% endblock %}

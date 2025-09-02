@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %} PR13XT HOME STORE {% endblock %}
+{% block style %} {{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}"/>
+{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="mb-4"><i class="fa-solid fa-cart-shopping"></i> Your Cart</h2>
+
+  {% if cart_items %}
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Total</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in cart_items %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>₦{{ item.product.price }}</td>
+          <td>
+            <form action="{{ url_for('update_cart', id=item.id) }}" method="POST" class="d-flex">
+              <input type="number" name="quantity" value="{{ item.quantity }}" 
+                     class="form-control form-control-sm text-center me-2" style="width: 70px;" min="1">
+              <button type="submit" class="btn btn-sm btn-primary">Update</button>
+            </form>
+          </td>
+          <td>₦{{ item.quantity * item.product.price }}</td>
+          <td>
+            <a href="{{ url_for('remove_from_cart', id=item.id) }}" 
+               class="btn btn-sm btn-danger">
+              <i class="fa-solid fa-trash"></i> Remove
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-4">
+    <h4>Total: <span class="text-success">₦{{ total }}</span></h4>
+    <a href="{{ url_for('checkout') }}" class="btn btn-lg btn-success">
+      <i class="fa-solid fa-credit-card"></i> Checkout
+    </a>
+  </div>
+
+  {% else %}
+  <div class="alert alert-info text-center">
+    <i class="fa-solid fa-cart-shopping"></i> Your cart is empty.
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

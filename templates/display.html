@@ -1,0 +1,28 @@
+{% extends 'base2.html' %}
+
+{% block title %}
+FlaskStore Background Test
+{% endblock %}
+
+{% block style %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- This div has the background image -->
+<div class="hero-section">
+  <!-- Add your page content here -->
+   <h2 style="text-align: center;">PR13XT</h2>
+   <div class="blockk">
+    <div class="sign">
+        <h4>create an account</h4>
+        <a class="btn btn-secondary" style="margin: 0 12rem; width: 15vw;" href="{{ url_for('signup') }}">Signup</a>
+    </div>
+    <div class="log">
+        <h4>already have an account?</h4>
+        <a class="btn btn-secondary" style="margin: 0 12rem; width: 15vw;" href="{{ url_for('signin') }}">Login</a>
+    </div>
+    </div>
+</div>
+{% endblock %}

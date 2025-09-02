@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %} FlaskStore Form {% endblock %}
+{% block style %} {{super()}}
+<link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}"/>
+{% endblock %}
+{% block content %}
+<div class="card mb-3" style="margin: 1rem;">
+  <img class="card-img-top" style="width: 12rem; height: 12rem; margin: 1.5rem 0.5rem 0.3rem 0.5rem;" id="rr" src={{product.image}} alt="Card image cap">
+  <div class="card-body" style="margin: -12rem 1rem 2rem 13rem; border: 1px solid black; padding: 2rem;">
+    <h5 class="card-title">{{product.name}}</h5>
+    <p class="card-text">{{product.desc}}</p>
+    <p class="card-text"><small class="text-muted">₦{{product.price}}</small></p>
+  </div>
+  <div style="margin: 2rem 0 1rem 0.5rem;">
+  <!-- <a href="{{url_for('update', id=product.id)}}" class="btn btn-primary">update</a>
+  <a href="{{url_for('delete', id=product.id)}}" class="btn btn-danger">delete</a> -->
+  {% if product %}
+      <a href="{{url_for('add_cart', id=product.id)}}" class="btn btn-primary">Add To Cart</a>
+      {% endif %}
+  </div>
+</div>
+
+{% endblock %}
